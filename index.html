@@ -1,0 +1,1271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PUNK_254 | Official Hub</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        :root {
+            --bg: #0a0a0a;
+            --surface: #111111;
+            --surface2: #1a1a1a;
+            --neon-pink: #ff2d75;
+            --neon-cyan: #00f0ff;
+            --neon-purple: #b347ea;
+            --neon-yellow: #ffe600;
+            --text: #e0e0e0;
+            --text-dim: #888888;
+            --border: rgba(255, 255, 255, 0.06);
+            --glow-pink: 0 0 30px rgba(255, 45, 117, 0.5);
+            --glow-cyan: 0 0 30px rgba(0, 240, 255, 0.4);
+            --glow-purple: 0 0 35px rgba(179, 71, 234, 0.45);
+            --radius: 16px;
+            --radius-sm: 10px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scrollbar-width: thin;
+            scrollbar-color: var(--neon-pink) var(--surface);
+        }
+
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--surface);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--neon-pink);
+            border-radius: 3px;
+        }
+
+        body {
+            font-family: 'Space Grotesk', sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.7;
+            overflow-x: hidden;
+            cursor: default;
+        }
+
+        /* ============ CANVAS PARTICLES ============ */
+        #particlesCanvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0.5;
+        }
+
+        /* ============ PRELOADER ============ */
+        #preloader {
+            position: fixed;
+            inset: 0;
+            background: var(--bg);
+            z-index: 99999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: opacity 0.5s ease, visibility 0.5s ease;
+            flex-direction: column;
+            gap: 20px;
+        }
+        #preloader.hidden {
+            opacity: 0;
+            visibility: hidden;
+        }
+        .loader-ring {
+            width: 60px;
+            height: 60px;
+            border: 3px solid var(--border);
+            border-top-color: var(--neon-pink);
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+        }
+        .loader-text {
+            font-family: 'JetBrains Mono', monospace;
+            color: var(--neon-cyan);
+            font-size: 0.9rem;
+            letter-spacing: 3px;
+            animation: pulse 1.5s ease-in-out infinite;
+        }
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+        @keyframes pulse {
+            0%,
+            100% {
+                opacity: 0.4;
+            }
+            50% {
+                opacity: 1;
+            }
+        }
+
+        /* ============ HEADER ============ */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 999;
+            background: rgba(10, 10, 10, 0.75);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border);
+            transition: all 0.3s ease;
+        }
+        header.scrolled {
+            box-shadow: 0 4px 40px rgba(0, 0, 0, 0.6);
+            background: rgba(10, 10, 10, 0.9);
+        }
+        .header-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 68px;
+        }
+        .logo-link {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            z-index: 1001;
+        }
+        .logo-icon {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--neon-pink), var(--neon-purple));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            color: #fff;
+            font-weight: 800;
+            font-family: 'JetBrains Mono', monospace;
+            box-shadow: var(--glow-pink);
+            animation: logoGlow 3s ease-in-out infinite;
+        }
+        @keyframes logoGlow {
+            0%,
+            100% {
+                box-shadow: 0 0 20px rgba(255, 45, 117, 0.5);
+            }
+            50% {
+                box-shadow: 0 0 40px rgba(255, 45, 117, 0.8), 0 0 60px rgba(179, 71, 234, 0.5);
+            }
+        }
+        .logo-text {
+            font-family: 'JetBrains Mono', monospace;
+            font-weight: 800;
+            font-size: 1.3rem;
+            color: #fff;
+            letter-spacing: 1px;
+        }
+        .logo-text span {
+            color: var(--neon-cyan);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+            align-items: center;
+        }
+        .nav-links a {
+            color: #bbb;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+            letter-spacing: 0.5px;
+            transition: color 0.3s;
+            position: relative;
+        }
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -6px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--neon-pink);
+            transition: width 0.3s ease;
+            border-radius: 1px;
+        }
+        .nav-links a:hover {
+            color: #fff;
+        }
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+        .nav-cta {
+            background: var(--neon-pink);
+            color: #fff !important;
+            padding: 9px 20px;
+            border-radius: 25px;
+            font-weight: 600 !important;
+            transition: all 0.3s ease !important;
+            box-shadow: 0 0 25px rgba(255, 45, 117, 0.35);
+            letter-spacing: 0.5px;
+        }
+        .nav-cta:hover {
+            background: #ff5088 !important;
+            box-shadow: 0 0 40px rgba(255, 45, 117, 0.55) !important;
+            transform: translateY(-2px);
+        }
+        .nav-cta::after {
+            display: none !important;
+        }
+
+        /* Hamburger */
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            z-index: 1001;
+            background: none;
+            border: none;
+            padding: 8px;
+        }
+        .hamburger span {
+            width: 28px;
+            height: 2.5px;
+            background: #fff;
+            border-radius: 2px;
+            transition: all 0.3s ease;
+        }
+        .hamburger.active span:nth-child(1) {
+            transform: rotate(45deg) translate(5px, 5px);
+        }
+        .hamburger.active span:nth-child(2) {
+            opacity: 0;
+        }
+        .hamburger.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(5px, -5px);
+        }
+
+        /* ============ SECTIONS ============ */
+        .section-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+            position: relative;
+            z-index: 1;
+        }
+        section {
+            position: relative;
+            z-index: 1;
+            padding: 80px 0;
+        }
+        .section-label {
+            display: inline-block;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.8rem;
+            letter-spacing: 3px;
+            color: var(--neon-cyan);
+            text-transform: uppercase;
+            margin-bottom: 12px;
+            border: 1px solid rgba(0, 240, 255, 0.25);
+            padding: 6px 16px;
+            border-radius: 20px;
+            background: rgba(0, 240, 255, 0.04);
+        }
+        .section-title {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            letter-spacing: -1px;
+        }
+        .section-title .highlight {
+            color: var(--neon-pink);
+            text-shadow: var(--glow-pink);
+        }
+
+        /* ============ HERO ============ */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding-top: 80px;
+            position: relative;
+            z-index: 1;
+        }
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+        .glitch-wrapper {
+            display: inline-block;
+            position: relative;
+        }
+        .glitch-text {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: clamp(3rem, 7vw, 5.5rem);
+            font-weight: 800;
+            letter-spacing: -2px;
+            color: #fff;
+            position: relative;
+            text-shadow: 3px 3px 0 var(--neon-pink), -3px -3px 0 var(--neon-cyan);
+            animation: glitchSkew 0.4s ease-in-out infinite alternate-reverse;
+        }
+        @keyframes glitchSkew {
+            0% {
+                transform: skew(0deg);
+            }
+            20% {
+                transform: skew(-0.5deg);
+            }
+            40% {
+                transform: skew(0.3deg);
+            }
+            60% {
+                transform: skew(-0.2deg);
+            }
+            80% {
+                transform: skew(0.4deg);
+            }
+            100% {
+                transform: skew(0deg);
+            }
+        }
+        .hero-tagline {
+            font-size: 1.3rem;
+            color: #bbb;
+            margin: 1rem 0 1.5rem;
+            max-width: 550px;
+            margin-left: auto;
+            margin-right: auto;
+            letter-spacing: 0.5px;
+        }
+        .hero-stats-row {
+            display: flex;
+            gap: 2rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 2rem;
+        }
+        .hero-stat {
+            background: var(--surface2);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            padding: 16px 24px;
+            min-width: 130px;
+            transition: all 0.3s ease;
+        }
+        .hero-stat:hover {
+            border-color: var(--neon-pink);
+            box-shadow: var(--glow-pink);
+            transform: translateY(-3px);
+        }
+        .hero-stat .stat-number {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--neon-cyan);
+        }
+        .hero-stat .stat-label {
+            font-size: 0.85rem;
+            color: var(--text-dim);
+            letter-spacing: 1px;
+        }
+        .hero-buttons {
+            display: flex;
+            gap: 14px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 14px 28px;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 1rem;
+            letter-spacing: 0.5px;
+            text-decoration: none;
+            cursor: pointer;
+            border: none;
+            transition: all 0.35s ease;
+            font-family: 'Space Grotesk', sans-serif;
+        }
+        .btn-primary {
+            background: var(--neon-pink);
+            color: #fff;
+            box-shadow: 0 0 30px rgba(255, 45, 117, 0.4);
+        }
+        .btn-primary:hover {
+            background: #ff5088;
+            box-shadow: 0 0 50px rgba(255, 45, 117, 0.6);
+            transform: translateY(-3px);
+        }
+        .btn-outline {
+            background: transparent;
+            color: #fff;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+        }
+        .btn-outline:hover {
+            border-color: var(--neon-cyan);
+            color: var(--neon-cyan);
+            box-shadow: 0 0 30px rgba(0, 240, 255, 0.25);
+            transform: translateY(-3px);
+        }
+        .btn-dark {
+            background: var(--surface2);
+            color: #fff;
+            border: 1px solid var(--border);
+        }
+        .btn-dark:hover {
+            border-color: var(--neon-purple);
+            box-shadow: var(--glow-purple);
+            transform: translateY(-3px);
+        }
+
+        /* ============ MARQUEE ============ */
+        .marquee-section {
+            background: var(--surface);
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+            padding: 18px 0;
+            overflow: hidden;
+            position: relative;
+            z-index: 1;
+        }
+        .marquee-track {
+            display: flex;
+            gap: 3rem;
+            animation: marquee 25s linear infinite;
+            white-space: nowrap;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.9rem;
+            letter-spacing: 2px;
+            color: var(--text-dim);
+        }
+        .marquee-track span {
+            color: var(--neon-pink);
+            font-weight: 700;
+        }
+        @keyframes marquee {
+            0% {
+                transform: translateX(0);
+            }
+            100% {
+                transform: translateX(-50%);
+            }
+        }
+
+        /* ============ ABOUT ============ */
+        .about-section {
+            background: var(--surface);
+        }
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+        .about-visual {
+            position: relative;
+            aspect-ratio: 1;
+            background: var(--surface2);
+            border-radius: var(--radius);
+            border: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+        .about-visual .big-logo {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 8rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--neon-pink), var(--neon-purple), var(--neon-cyan));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: float 5s ease-in-out infinite;
+        }
+        @keyframes float {
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-15px);
+            }
+        }
+        .about-visual::before {
+            content: '';
+            position: absolute;
+            inset: -2px;
+            border-radius: var(--radius);
+            background: linear-gradient(135deg, var(--neon-pink), transparent, var(--neon-cyan));
+            z-index: -1;
+            opacity: 0.3;
+            animation: borderRotate 6s linear infinite;
+        }
+        @keyframes borderRotate {
+            0% {
+                filter: hue-rotate(0deg);
+            }
+            100% {
+                filter: hue-rotate(360deg);
+            }
+        }
+        .about-text h3 {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+        }
+        .about-text p {
+            color: #bbb;
+            margin-bottom: 1.5rem;
+            font-size: 1.05rem;
+        }
+        .about-text .highlight-box {
+            background: var(--surface2);
+            border-left: 3px solid var(--neon-pink);
+            padding: 16px 20px;
+            border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+            font-style: italic;
+            color: #ccc;
+        }
+
+        /* ============ VIDEO GALLERY ============ */
+        .video-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 1.5rem;
+        }
+        .video-card {
+            background: var(--surface2);
+            border-radius: var(--radius);
+            overflow: hidden;
+            border: 1px solid var(--border);
+            transition: all 0.4s ease;
+            position: relative;
+            cursor: pointer;
+        }
+        .video-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--neon-pink);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5), var(--glow-pink);
+        }
+        .video-card .thumb-wrap {
+            position: relative;
+            aspect-ratio: 16/9;
+            overflow: hidden;
+            background: #1a1a1a;
+        }
+        .video-card .thumb-wrap img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        .video-card:hover .thumb-wrap img {
+            transform: scale(1.06);
+        }
+        .video-card .play-overlay {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(0, 0, 0, 0.4);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        .video-card:hover .play-overlay {
+            opacity: 1;
+        }
+        .play-overlay i {
+            font-size: 3rem;
+            color: #fff;
+            text-shadow: 0 0 30px rgba(0, 0, 0, 0.7);
+        }
+        .video-card .card-info {
+            padding: 1rem 1.2rem;
+        }
+        .video-card .card-info h4 {
+            font-weight: 600;
+            font-size: 1rem;
+            margin-bottom: 6px;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+        .video-card .card-info .meta {
+            font-size: 0.8rem;
+            color: var(--text-dim);
+            display: flex;
+            gap: 12px;
+        }
+
+        /* ============ COLLAB SECTION ============ */
+        .collab-section {
+            background: var(--surface);
+            text-align: center;
+        }
+        .collab-cards {
+            display: flex;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin-top: 2rem;
+        }
+        .collab-card {
+            background: var(--surface2);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 2rem 1.5rem;
+            flex: 1 1 250px;
+            max-width: 300px;
+            transition: all 0.3s ease;
+        }
+        .collab-card:hover {
+            border-color: var(--neon-cyan);
+            box-shadow: var(--glow-cyan);
+            transform: translateY(-5px);
+        }
+        .collab-card i {
+            font-size: 2.5rem;
+            color: var(--neon-cyan);
+            margin-bottom: 1rem;
+        }
+        .collab-card h4 {
+            font-family: 'JetBrains Mono', monospace;
+            margin-bottom: 0.5rem;
+        }
+        .collab-card p {
+            font-size: 0.9rem;
+            color: #aaa;
+        }
+
+        /* ============ NEWSLETTER ============ */
+        .newsletter-section {
+            text-align: center;
+        }
+        .newsletter-form {
+            display: flex;
+            gap: 10px;
+            max-width: 500px;
+            margin: 2rem auto 0;
+        }
+        .newsletter-form input {
+            flex: 1;
+            padding: 14px 20px;
+            border-radius: 30px;
+            border: 2px solid rgba(255, 255, 255, 0.15);
+            background: var(--surface2);
+            color: #fff;
+            font-size: 1rem;
+            font-family: 'Space Grotesk', sans-serif;
+            transition: all 0.3s ease;
+        }
+        .newsletter-form input:focus {
+            outline: none;
+            border-color: var(--neon-pink);
+            box-shadow: 0 0 25px rgba(255, 45, 117, 0.2);
+        }
+        .toast {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: var(--surface2);
+            border: 1px solid var(--neon-cyan);
+            color: #fff;
+            padding: 14px 24px;
+            border-radius: 30px;
+            z-index: 9999;
+            font-weight: 500;
+            animation: slideUp 0.4s ease, fadeOut 0.4s ease 2.5s forwards;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+        }
+        @keyframes slideUp {
+            from {
+                transform: translateY(40px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+        @keyframes fadeOut {
+            to {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+        }
+
+        /* ============ FOOTER ============ */
+        footer {
+            background: var(--surface);
+            border-top: 1px solid var(--border);
+            text-align: center;
+            padding: 2rem 0;
+            position: relative;
+            z-index: 1;
+        }
+        footer .social-row {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            margin-bottom: 1rem;
+        }
+        footer .social-row a {
+            color: #888;
+            font-size: 1.4rem;
+            transition: all 0.3s ease;
+        }
+        footer .social-row a:hover {
+            color: var(--neon-pink);
+            transform: translateY(-3px);
+            text-shadow: var(--glow-pink);
+        }
+        footer p {
+            color: #555;
+            font-size: 0.85rem;
+        }
+
+        /* ============ BACK TO TOP ============ */
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: var(--neon-pink);
+            color: #fff;
+            border: none;
+            cursor: pointer;
+            z-index: 998;
+            font-size: 1.2rem;
+            box-shadow: var(--glow-pink);
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .back-to-top.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+        .back-to-top:hover {
+            background: #ff5088;
+            transform: translateY(-4px);
+        }
+
+        /* ============ RESPONSIVE ============ */
+        @media (max-width: 768px) {
+            .about-grid {
+                grid-template-columns: 1fr;
+            }
+            .about-visual {
+                aspect-ratio: 16/9;
+                max-height: 250px;
+            }
+            .about-visual .big-logo {
+                font-size: 4rem;
+            }
+            .nav-links {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 280px;
+                height: 100vh;
+                background: rgba(15, 15, 15, 0.97);
+                flex-direction: column;
+                justify-content: center;
+                gap: 2rem;
+                transition: right 0.4s ease;
+                border-left: 1px solid var(--border);
+                backdrop-filter: blur(20px);
+                -webkit-backdrop-filter: blur(20px);
+            }
+            .nav-links.active {
+                right: 0;
+            }
+            .hamburger {
+                display: flex;
+            }
+            .hero-stats-row {
+                gap: 1rem;
+            }
+            .hero-stat {
+                min-width: 100px;
+                padding: 12px 16px;
+            }
+            .hero-stat .stat-number {
+                font-size: 1.5rem;
+            }
+            .section-title {
+                font-size: 1.8rem;
+            }
+            .newsletter-form {
+                flex-direction: column;
+            }
+            .video-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- PRELOADER -->
+    <div id="preloader">
+        <div class="loader-ring"></div>
+        <div class="loader-text">LOADING PUNK_254</div>
+    </div>
+
+    <!-- PARTICLES BACKGROUND -->
+    <canvas id="particlesCanvas"></canvas>
+
+    <!-- HEADER -->
+    <header id="header">
+        <div class="header-inner">
+            <a href="#" class="logo-link">
+                <div class="logo-icon">P</div>
+                <div class="logo-text">PUNK<span>_254</span></div>
+            </a>
+            <button class="hamburger" id="hamburger" aria-label="Menu">
+                <span></span><span></span><span></span>
+            </button>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#videos">Videos</a></li>
+                <li><a href="#collab">Collab</a></li>
+                <li><a href="#contact">Contact</a></li>
+                <li><a href="https://www.youtube.com/@Punk_254?sub_confirmation=1" target="_blank" class="nav-cta">Subscribe</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <main>
+        <!-- HERO -->
+        <section class="hero" id="home">
+            <div class="hero-content section-container">
+                <div class="glitch-wrapper">
+                    <h1 class="glitch-text">PUNK_254</h1>
+                </div>
+                <p class="hero-tagline">Raw energy. Unfiltered content. Kenya's underground voice — breaking boundaries one video at a time.</p>
+                <div class="hero-stats-row">
+                    <div class="hero-stat">
+                        <div class="stat-number" id="liveSubCount">104</div>
+                        <div class="stat-label">Subscribers</div>
+                    </div>
+                    <div class="hero-stat">
+                        <div class="stat-number">274</div>
+                        <div class="stat-label">Videos</div>
+                    </div>
+                    <div class="hero-stat">
+                        <div class="stat-number" id="liveViewCount">—</div>
+                        <div class="stat-label">Total Views</div>
+                    </div>
+                </div>
+                <div class="hero-buttons">
+                    <a href="https://www.youtube.com/@Punk_254?sub_confirmation=1" target="_blank" class="btn btn-primary"><i class="fab fa-youtube"></i> Join the Rebellion</a>
+                    <a href="#videos" class="btn btn-outline"><i class="fas fa-play"></i> Watch Now</a>
+                    <a href="#collab" class="btn btn-dark"><i class="fas fa-handshake"></i> Partner Up</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- MARQUEE -->
+        <div class="marquee-section">
+            <div class="marquee-track">
+                <span>● NEW VIDEO EVERY WEEK</span> &nbsp;|&nbsp;
+                <span>● KENYA'S RAWEST CONTENT</span> &nbsp;|&nbsp;
+                <span>● SUBSCRIBE NOW</span> &nbsp;|&nbsp;
+                <span>● JOIN 104+ REBELS</span> &nbsp;|&nbsp;
+                <span>● UNFILTERED. REAL. PUNK.</span> &nbsp;|&nbsp;
+                <span>● NEW VIDEO EVERY WEEK</span> &nbsp;|&nbsp;
+                <span>● KENYA'S RAWEST CONTENT</span> &nbsp;|&nbsp;
+                <span>● SUBSCRIBE NOW</span> &nbsp;|&nbsp;
+                <span>● JOIN 104+ REBELS</span> &nbsp;|&nbsp;
+                <span>● UNFILTERED. REAL. PUNK.</span>
+            </div>
+        </div>
+
+        <!-- ABOUT -->
+        <section class="about-section" id="about">
+            <div class="section-container">
+                <span class="section-label">// WHO'S BEHIND THE CHANNEL</span>
+                <h2 class="section-title">Meet <span class="highlight">Punk_254</span></h2>
+                <div class="about-grid">
+                    <div class="about-visual">
+                        <div class="big-logo">P</div>
+                    </div>
+                    <div class="about-text">
+                        <h3>Defying the Algorithm. <span style="color:var(--neon-pink);">Building a Movement.</span></h3>
+                        <p>Punk_254 isn't just another YouTube channel — it's a statement. Born from the streets of Kenya, this channel delivers raw, authentic content that mainstream media won't touch. From edgy commentary to creative storytelling, every video is crafted with passion and a rebellious spirit.</p>
+                        <div class="highlight-box">
+                            "I create for the misfits, the dreamers, and everyone who's ever been told they don't fit in. This is our space." — <strong>Punk_254</strong>
+                        </div>
+                        <p style="margin-top:1rem;">With over <strong>270+ videos</strong> and a growing community of loyal subscribers, the channel is just getting started. The goal? To become Kenya's most influential independent voice on YouTube.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- VIDEO GALLERY -->
+        <section id="videos">
+            <div class="section-container">
+                <span class="section-label">// LATEST DROPS</span>
+                <h2 class="section-title">Fresh <span class="highlight">Content</span></h2>
+                <div class="video-grid" id="videoGrid">
+                    <div style="grid-column:1/-1;text-align:center;padding:3rem;color:#888;">
+                        <i class="fas fa-spinner fa-spin" style="font-size:2rem;display:block;margin-bottom:1rem;"></i>
+                        Loading videos from YouTube...
+                    </div>
+                </div>
+                <div style="text-align:center;margin-top:2rem;">
+                    <a href="https://www.youtube.com/@Punk_254/videos" target="_blank" class="btn btn-outline"><i class="fab fa-youtube"></i> Browse All 274 Videos</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- COLLAB -->
+        <section class="collab-section" id="collab">
+            <div class="section-container">
+                <span class="section-label">// WORK WITH ME</span>
+                <h2 class="section-title">Let's <span class="highlight">Collaborate</span></h2>
+                <p style="color:#bbb;max-width:550px;margin:0 auto;">Open for brand deals, sponsorships, and creative partnerships. Let's build something legendary together.</p>
+                <div class="collab-cards">
+                    <div class="collab-card">
+                        <i class="fas fa-bullhorn"></i>
+                        <h4>Sponsorships</h4>
+                        <p>Get your brand in front of a highly engaged Kenyan audience.</p>
+                    </div>
+                    <div class="collab-card">
+                        <i class="fas fa-users"></i>
+                        <h4>Collab Videos</h4>
+                        <p>Fellow creator? Let's make content that breaks the internet.</p>
+                    </div>
+                    <div class="collab-card">
+                        <i class="fas fa-gift"></i>
+                        <h4>Giveaways</h4>
+                        <p>Partner on giveaways that drive massive engagement and grow both our audiences.</p>
+                    </div>
+                </div>
+                <div style="margin-top:2rem;">
+                    <a href="mailto:business.punk254@gmail.com" class="btn btn-primary"><i class="fas fa-envelope"></i> Email for Business</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- NEWSLETTER -->
+        <section class="newsletter-section" id="contact">
+            <div class="section-container">
+                <span class="section-label">// STAY CONNECTED</span>
+                <h2 class="section-title">Join the <span class="highlight">Inner Circle</span></h2>
+                <p style="color:#bbb;">Get exclusive updates, early access to videos, and behind-the-scenes content straight to your inbox.</p>
+                <form class="newsletter-form" id="newsletterForm">
+                    <input type="email" placeholder="Enter your email address" required>
+                    <button type="submit" class="btn btn-primary">Subscribe Now</button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="section-container">
+            <div class="social-row">
+                <a href="https://www.youtube.com/@Punk_254" target="_blank" title="YouTube"><i class="fab fa-youtube"></i></a>
+                <a href="#" title="Twitter / X"><i class="fab fa-x-twitter"></i></a>
+                <a href="#" title="Instagram"><i class="fab fa-instagram"></i></a>
+                <a href="#" title="TikTok"><i class="fab fa-tiktok"></i></a>
+                <a href="#" title="Discord"><i class="fab fa-discord"></i></a>
+            </div>
+            <p>&copy; 2026 Punk_254. All rights reserved. | Crafted with <i class="fas fa-heart" style="color:var(--neon-pink);"></i> for the community</p>
+        </div>
+    </footer>
+
+    <!-- BACK TO TOP -->
+    <button class="back-to-top" id="backToTop" aria-label="Back to top"><i class="fas fa-arrow-up"></i></button>
+
+    <script>
+        // ============ PRELOADER ============
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                document.getElementById('preloader').classList.add('hidden');
+            }, 800);
+        });
+
+        // ============ PARTICLES ============
+        const canvas = document.getElementById('particlesCanvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+        let mouseX = -1000;
+        let mouseY = -1000;
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        resizeCanvas();
+        window.addEventListener('resize', resizeCanvas);
+        document.addEventListener('mousemove', (e) => {
+            mouseX = e.clientX;
+            mouseY = e.clientY;
+        });
+
+        class Particle {
+            constructor() {
+                this.reset();
+            }
+            reset() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.size = Math.random() * 2 + 0.5;
+                this.speedX = (Math.random() - 0.5) * 0.6;
+                this.speedY = (Math.random() - 0.5) * 0.6;
+                this.opacity = Math.random() * 0.5 + 0.15;
+                this.hue = Math.random() < 0.5 ? 340 : 190; // pink or cyan
+            }
+            update() {
+                this.x += this.speedX;
+                this.y += this.speedY;
+                // Mouse interaction
+                const dx = this.x - mouseX;
+                const dy = this.y - mouseY;
+                const dist = Math.sqrt(dx * dx + dy * dy);
+                if (dist < 120) {
+                    const force = (120 - dist) / 120;
+                    this.x += (dx / dist) * force * 2;
+                    this.y += (dy / dist) * force * 2;
+                    this.opacity = Math.min(1, this.opacity + force * 0.03);
+                }
+                // Wrap around
+                if (this.x < -10) this.x = canvas.width + 10;
+                if (this.x > canvas.width + 10) this.x = -10;
+                if (this.y < -10) this.y = canvas.height + 10;
+                if (this.y > canvas.height + 10) this.y = -10;
+                // Fade back
+                this.opacity = Math.max(0.08, this.opacity - 0.001);
+            }
+            draw() {
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fillStyle = `hsla(${this.hue}, 90%, 60%, ${this.opacity})`;
+                ctx.fill();
+                // Glow
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size * 3, 0, Math.PI * 2);
+                ctx.fillStyle = `hsla(${this.hue}, 90%, 60%, ${this.opacity * 0.15})`;
+                ctx.fill();
+            }
+        }
+
+        for (let i = 0; i < 80; i++) {
+            particles.push(new Particle());
+        }
+
+        function animateParticles() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            // Draw connections
+            for (let i = 0; i < particles.length; i++) {
+                for (let j = i + 1; j < particles.length; j++) {
+                    const dx = particles[i].x - particles[j].x;
+                    const dy = particles[i].y - particles[j].y;
+                    const dist = Math.sqrt(dx * dx + dy * dy);
+                    if (dist < 100) {
+                        ctx.beginPath();
+                        ctx.moveTo(particles[i].x, particles[i].y);
+                        ctx.lineTo(particles[j].x, particles[j].y);
+                        ctx.strokeStyle = `rgba(255,255,255,${0.04 * (1 - dist / 100)})`;
+                        ctx.lineWidth = 0.5;
+                        ctx.stroke();
+                    }
+                }
+            }
+            particles.forEach(p => {
+                p.update();
+                p.draw();
+            });
+            requestAnimationFrame(animateParticles);
+        }
+        animateParticles();
+
+        // ============ HEADER SCROLL ============
+        const header = document.getElementById('header');
+        window.addEventListener('scroll', () => {
+            header.classList.toggle('scrolled', window.scrollY > 50);
+            document.getElementById('backToTop').classList.toggle('visible', window.scrollY > 600);
+        });
+
+        // ============ HAMBURGER ============
+        const hamburger = document.getElementById('hamburger');
+        const navLinks = document.getElementById('navLinks');
+        hamburger.addEventListener('click', () => {
+            hamburger.classList.toggle('active');
+            navLinks.classList.toggle('active');
+        });
+        navLinks.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                hamburger.classList.remove('active');
+                navLinks.classList.remove('active');
+            });
+        });
+
+        // ============ BACK TO TOP ============
+        document.getElementById('backToTop').addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        // ============ YOUTUBE API - FETCH VIDEOS & LIVE STATS ============
+        const CHANNEL_ID = 'UC4tWkUL_G0IQg5U9tG0XJbA'; // Replace with your real channel ID
+        const API_KEY = 'YOUR_YOUTUBE_API_KEY'; // Replace with your YouTube Data API v3 key
+
+        async function fetchChannelStats() {
+            const url =
+                `https://www.googleapis.com/youtube/v3/channels?part=statistics&id=${CHANNEL_ID}&key=${API_KEY}`;
+            try {
+                const res = await fetch(url);
+                const data = await res.json();
+                if (data.items && data.items.length > 0) {
+                    const stats = data.items[0].statistics;
+                    document.getElementById('liveSubCount').textContent = parseInt(stats.subscriberCount)
+                        .toLocaleString();
+                    document.getElementById('liveViewCount').textContent = parseInt(stats.viewCount).toLocaleString();
+                }
+            } catch (err) {
+                console.log('Stats fetch requires valid API key. Showing defaults.');
+                document.getElementById('liveViewCount').textContent = '5.2K';
+            }
+        }
+
+        async function fetchLatestVideos() {
+            const grid = document.getElementById('videoGrid');
+            const url =
+                `https://www.googleapis.com/youtube/v3/search?key=${API_KEY}&channelId=${CHANNEL_ID}&part=snippet,id&order=date&maxResults=6&type=video`;
+            try {
+                const res = await fetch(url);
+                if (!res.ok) throw new Error('API key missing or invalid');
+                const data = await res.json();
+                if (data.items && data.items.length > 0) {
+                    grid.innerHTML = '';
+                    data.items.forEach(video => {
+                        const vid = video.id.videoId;
+                        const title = video.snippet.title;
+                        const thumb = video.snippet.thumbnails.high?.url || video.snippet.thumbnails
+                            .medium.url;
+                        const date = new Date(video.snippet.publishedAt).toLocaleDateString('en-US', {
+                            year: 'numeric',
+                            month: 'short',
+                            day: 'numeric'
+                        });
+                        grid.innerHTML += `
+                            <div class="video-card" onclick="window.open('https://www.youtube.com/watch?v=${vid}','_blank')">
+                                <div class="thumb-wrap">
+                                    <img src="${thumb}" alt="${title}" loading="lazy">
+                                    <div class="play-overlay"><i class="fas fa-play-circle"></i></div>
+                                </div>
+                                <div class="card-info">
+                                    <h4>${title}</h4>
+                                    <div class="meta"><span><i class="far fa-calendar"></i> ${date}</span></div>
+                                </div>
+                            </div>`;
+                    });
+                }
+            } catch (err) {
+                console.log('Video fetch requires valid API key. Loading fallback...');
+                loadFallbackVideos();
+            }
+        }
+
+        function loadFallbackVideos() {
+            const grid = document.getElementById('videoGrid');
+            const fallbackThumbs = [
+                { title: 'Latest Upload - Check it out!', thumb: 'https://picsum.photos/seed/punk1/640/360' },
+                { title: 'Behind the Scenes', thumb: 'https://picsum.photos/seed/punk2/640/360' },
+                { title: 'Fan Q&A Session', thumb: 'https://picsum.photos/seed/punk3/640/360' },
+                { title: 'Street Interviews', thumb: 'https://picsum.photos/seed/punk4/640/360' },
+                { title: 'Challenge Video', thumb: 'https://picsum.photos/seed/punk5/640/360' },
+                { title: 'Vlog: Day in the Life', thumb: 'https://picsum.photos/seed/punk6/640/360' },
+            ];
+            grid.innerHTML = fallbackThumbs.map(v => `
+                <div class="video-card" onclick="window.open('https://www.youtube.com/@Punk_254/videos','_blank')">
+                    <div class="thumb-wrap">
+                        <img src="${v.thumb}" alt="${v.title}" loading="lazy">
+                        <div class="play-overlay"><i class="fas fa-play-circle"></i></div>
+                    </div>
+                    <div class="card-info">
+                        <h4>${v.title}</h4>
+                        <div class="meta"><span><i class="fab fa-youtube"></i> Watch on YouTube</span></div>
+                    </div>
+                </div>`).join('');
+        }
+
+        // Initialize
+        fetchChannelStats();
+        fetchLatestVideos();
+
+        // ============ NEWSLETTER ============
+        document.getElementById('newsletterForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const email = this.querySelector('input').value;
+            showToast(`✅ Welcome aboard, rebel! We'll keep you posted.`);
+            this.reset();
+        });
+
+        function showToast(message) {
+            const toast = document.createElement('div');
+            toast.className = 'toast';
+            toast.textContent = message;
+            document.body.appendChild(toast);
+            setTimeout(() => toast.remove(), 3000);
+        }
+
+        // ============ SMOOTH SCROLL FOR ALL ANCHOR LINKS ============
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    e.preventDefault();
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        console.log('%c PUNK_254 %c Official Hub Ready %c 🚀',
+            'background:#ff2d75;color:#fff;padding:6px 12px;border-radius:4px;font-weight:bold;',
+            'color:#00f0ff;',
+            '');
+        console.log('%c Replace YOUR_YOUTUBE_API_KEY and CHANNEL_ID for live data.',
+            'color:#ffe600;font-style:italic;');
+    </script>
+</body>
+</html>
